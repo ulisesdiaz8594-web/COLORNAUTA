@@ -178,6 +178,12 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
 [data-lite=on] .bl,[data-lite=on] #gl{display:none!important}
 [data-lite=on] .c,[data-lite=on] .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 [data-lite=on][data-style=glass] .c,[data-lite=on][data-style=liquid] .c{background:color-mix(in srgb,var(--card),var(--sf) 55%)}
+
+/* Banner promocional generado con IA: se oculta junto con los elementos UDG */
+.cn-banner{width:min(1200px,calc(100% - 2*var(--s3)));margin:var(--s3) auto var(--s4);overflow:hidden;border-radius:24px;position:relative;line-height:0;box-shadow:0 14px 38px rgba(0,0,0,.16)}
+.cn-banner img{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:1200/360;object-fit:cover}
+@media(max-width:780px){.cn-banner{width:calc(100% - 2*var(--s2));margin:var(--s2) auto var(--s3);border-radius:16px}.cn-banner img{aspect-ratio:16/7;max-height:220px}}
+
 </style>
 </head>
 <body data-style="glass" data-udg="on" data-lite="off">
@@ -188,6 +194,11 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
   <nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
   <button id="mb" aria-label="Abrir menú" aria-expanded="false">☰</button>
 </header>
+
+
+<div class="cn-banner udg" aria-label="Banner promocional de Colornauta">
+  <img src="banner-colornauta.png" alt="Banner promocional de Colornauta: impresión y personalización" loading="eager" fetchpriority="high">
+</div>
 
 <main>
 <section id="inicio" class="band dk" data-sky="24" style="margin-top:calc(var(--s2) * -1)">
