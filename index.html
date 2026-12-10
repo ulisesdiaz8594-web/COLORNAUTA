@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Colornauta","slogan":"Tu estilo, impreso","description":"Imprenta y personalización: diseño publicitario, camisas impresas, DTF, corte de vinil, logotipos, acrílico y souvenirs.","telephone":"+52 33 1777 0740","image":"img/og-colornauta.jpg","address":{"@type":"PostalAddress","addressLocality":"Guadalajara","addressRegion":"Jalisco","addressCountry":"MX"},"hasMap":"https://maps.app.goo.gl/QzzYcXcDXMznFPUx8","sameAs":["https://instagram.com/colornauta_impresion"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d8fe0'/%3E%3Ccircle cx='50' cy='48' r='32' fill='%238fe0fb'/%3E%3Ccircle cx='40' cy='48' r='5' fill='%23e91e7b'/%3E%3Cpath d='M52 56q8 8 16 0z' fill='%23e91e7b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Tokens: escala de espaciado de 8 px, tipografía y temas ===== */
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -211,6 +211,60 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
 .pr .ft .tag{margin-top:0}
 .fh{font-size:.875rem;color:var(--mu);text-align:center;margin:0 auto}
 
+/* ===== Fase 2: venta clara y menos ruido ===== */
+body{font-family:Nunito,system-ui,sans-serif;font-size:1.0625rem}
+h1,h2,h3,.btn,.tag,.ch,summary,.logo,.n,.big{font-family:Fredoka,Nunito,sans-serif}
+/* títulos: un acento sólido en lugar de degradado */
+h2 .gr{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--a)}
+.dk h2 .gr{color:#ff5aa8}
+/* barra de navegación sólida y legible sobre fondos oscuros */
+[data-style=glass] .bar,[data-style=liquid] .bar{background:color-mix(in srgb,var(--pg) 94%,transparent);border-color:color-mix(in srgb,var(--tx) 8%,transparent)}
+/* hero */
+.hero .tx{gap:var(--s3)}
+.h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.02em;font-weight:700;max-width:14ch;text-wrap:balance}
+.hl{color:#ff5aa8}
+.dk .lead{color:#d9d4f2;max-width:46ch}
+.pf{list-style:none;margin:var(--s1) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:.95rem;color:#cbc5e8}
+.pf li{display:flex;align-items:center;gap:6px}
+.pf li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5;margin-right:calc(var(--s3) - 10px)}
+.pf b{color:#fff;font-weight:700}.pf a{color:inherit;text-decoration:none}.pf a:hover b{color:#f5b013}
+.mas{width:min(100%,340px)}
+/* categorías */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.cat{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s2)!important;color:var(--tx);text-decoration:none}
+.cat .im{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fff;margin-bottom:var(--s1)}
+.cat .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .im img{transform:scale(1.04)}
+.cat p{font-size:.95rem;line-height:1.5}
+.cat .go{margin-top:auto;padding-top:var(--s1);font-weight:700;color:var(--a)}
+.cat .go span{display:inline-block;transition:transform .2s ease-out}.cat:hover .go span{transform:translateX(4px)}
+.dz{text-align:center;margin:var(--s4) auto 0;color:var(--mu)}.dz b{color:var(--tx)}
+#tb{flex-wrap:wrap}
+/* cómo pedir */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.steps li{display:flex;flex-direction:column;gap:var(--s1)}
+.n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.25rem;color:#fff;background:var(--a);margin-bottom:var(--s1)}
+.steps li:nth-child(2) .n{background:#1d8fe0}.steps li:nth-child(3) .n{background:#5aa63a}
+/* opiniones y preguntas */
+.faqw{display:grid;grid-template-columns:minmax(220px,.7fr) 1.3fr;gap:var(--s5);align-items:start}
+.rate{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s1);padding:var(--s4) var(--s3);border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.rate .big{font-size:4.5rem;font-weight:700;line-height:1}
+.rate .stars{color:#f5b013;font-size:1.5rem;letter-spacing:.15em}
+.rate .btn{margin-top:var(--s2)}
+.faq{display:flex;flex-direction:column}
+.faq h2{margin-bottom:var(--s3)}
+.faq details{border-bottom:1px solid rgba(255,255,255,.14)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:56px;font-size:1.1rem;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:#ff5aa8;transition:transform .2s ease-out}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 var(--s2);color:#d9d4f2;max-width:62ch}
+.faq details a{color:#5bcef2}
+@media(max-width:980px){.cats{grid-template-columns:repeat(2,1fr)}.faqw{grid-template-columns:1fr;gap:var(--s4)}}
+@media(max-width:780px){.steps{grid-template-columns:1fr}.mas{width:150px;justify-self:center}.hero{gap:var(--s3)}.h1{max-width:none}}
+.lt>.w,#productos>.w,#contacto>.w{content-visibility:visible}
+@media(max-width:520px){#pr{gap:var(--s2)}.pr{flex:1 1 calc(50% - 8px);max-width:none}.pr p.mu{display:none}.pr h3{font-size:1rem}.pr .tag{font-size:.75rem;padding:2px 10px}.pr .q{min-height:36px;font-size:.85rem}.cats{gap:var(--s2)}.cat p{display:none}.cat h3{font-size:1rem}.cat .go{font-size:.875rem}}
+
 </style>
 </head>
 <body data-style="glass" data-udg="on" data-lite="off">
@@ -228,14 +282,18 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
 </div>
 
 <main>
-<section id="inicio" class="band dk" data-sky="24" style="margin-top:calc(var(--s2) * -1)">
+<section id="inicio" class="band dk" data-sky="16" style="margin-top:calc(var(--s2) * -1)">
   <div class="w hero">
     <div class="tx rv">
-      <span class="tag">🚀 Impresión y personalización · Guadalajara</span>
-      <h1 class="logo big" aria-label="Colornauta"><b>C</b><b>o</b><b>l</b><b>o</b><b>r</b><span>nauta</span></h1>
-      <p class="tl">TU ESTILO, IMPRESO</p>
-      <p class="lead">Diseño publicitario, camisas, DTF, corte de vinil, acrílico y souvenirs. Dale color a tus ideas.</p>
-      <div class="row"><a class="btn" href="https://wa.me/523317770740" target="_blank" rel="noopener">💬 Cotiza por WhatsApp</a><a class="btn o" href="#servicios">Ver servicios</a></div>
+      <span class="tag">Imprenta y personalización en Guadalajara</span>
+      <h1 class="h1">Tu marca, impresa en <span class="hl">lo que imagines</span></h1>
+      <p class="lead">Camisas, stickers, tarjetas, lonas, acrílico y souvenirs. Diseñamos e imprimimos con DTF, serigrafía, sublimado, vinil y láser.</p>
+      <div class="row"><a class="btn" href="https://wa.me/523317770740?text=Hola%20Colornauta%2C%20quiero%20cotizar%20un%20trabajo." target="_blank" rel="noopener">Cotiza por WhatsApp</a><a class="btn o" href="#productos">Ver catálogo</a></div>
+      <ul class="pf" aria-label="Por qué Colornauta">
+        <li><a href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener"><b>5.0 ★</b> en Google</a></li>
+        <li><b>Desde 1 pieza</b> en sublimado</li>
+        <li><b>Diseño</b> a tu medida</li>
+      </ul>
     </div>
     <svg class="mas rv" viewBox="0 0 260 260" role="img" aria-label="Mascota de Colornauta, un astronauta sonriente">
       <defs><radialGradient id="hb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4cc3fa"/><stop offset="1" stop-color="#1676cc"/></radialGradient><linearGradient id="vz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff1ff"/><stop offset="1" stop-color="#6fcdf5"/></linearGradient></defs>
@@ -251,18 +309,48 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
   </div>
 </section>
 
-<section id="servicios" class="lt" data-sky="8"><div class="w">
-  <div class="hd rv"><h2>Nuestros <span class="gr">servicios</span></h2><p class="mu">En Colornauta creemos que cada idea merece tomar forma con los mejores colores y la mejor calidad. Somos un espacio dedicado a las artes gráficas y la impresión, con acabados profesionales y un servicio cercano.</p></div>
-  <div class="ct" id="sv"></div></div></section>
+<section id="servicios" class="lt"><div class="w">
+  <div class="hd rv"><h2>¿Qué <span class="gr">imprimimos</span>?</h2><p class="mu">Elige una categoría y te mostramos los productos, con su pedido mínimo.</p></div>
+  <div class="cats" id="sv"></div>
+  <p class="dz rv"><b>¿No tienes diseño?</b> Lo hacemos por ti: logotipos, diseño publicitario y diseño digital.</p>
+</div></section>
 
-<section id="productos" class="band dk" data-sky="24"><div class="w">
-  <div class="hd rv"><h2>Catálogo de <span class="gr">productos</span></h2><p class="mu">Papelería y publicidad con acabados personalizados y pedidos mínimos claros.</p></div>
+<section id="productos" class="band dk"><div class="w">
+  <div class="hd rv"><h2>Catálogo de <span class="gr">productos</span></h2><p class="mu">28 productos con acabados personalizados. Toca «Cotizar» y te respondemos por WhatsApp.</p></div>
   <div class="row" id="tb" role="group" aria-label="Filtrar productos"></div>
   <div class="ct" id="pr" aria-busy="true"><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article><article class="c pr" aria-hidden="true"><div class="im sk"></div><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></article></div>
   <p style="text-align:center;margin:var(--s3) auto 0"><button class="btn o" id="mr">Ver todo el catálogo</button></p>
 </div></section>
 
-<section id="cotizar" class="lt" data-sky="8"><div class="w" style="max-width:820px">
+<section id="pasos" class="lt"><div class="w">
+  <div class="hd rv"><h2>Así de fácil es <span class="gr">pedir</span></h2></div>
+  <ol class="steps">
+    <li class="c rv"><span class="n">1</span><h3>Cuéntanos tu idea</h3><p class="mu">Escríbenos por WhatsApp qué quieres, cuántas piezas y para cuándo. Si tienes diseño, mándalo.</p></li>
+    <li class="c rv"><span class="n">2</span><h3>Aprueba tu prueba</h3><p class="mu">Te enviamos precio, fecha de entrega y una prueba digital. No imprimimos nada sin tu visto bueno.</p></li>
+    <li class="c rv"><span class="n">3</span><h3>Recoge tu pedido</h3><p class="mu">Te avisamos cuando esté listo para que pases por él en Guadalajara.</p></li>
+  </ol>
+</div></section>
+
+<section id="dudas" class="band dk"><div class="w">
+  <div class="faqw">
+    <div class="rate rv">
+      <p class="big">5.0</p><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="mu">Calificación de nuestros clientes en Google</p>
+      <a class="btn o" href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener">Ver reseñas en Google</a>
+    </div>
+    <div class="faq rv">
+      <h2>Preguntas <span class="gr">frecuentes</span></h2>
+      <details><summary>¿Cuál es el pedido mínimo?</summary><p>Depende del producto. Sublimado, sellos, caballetes y banderines van desde 1 pieza; DTF, serigrafía y bordado desde 12; tarjetas, volantes y hojas membretadas desde 1000. Cada producto del catálogo muestra su mínimo.</p></details>
+      <details><summary>¿Cuánto tarda mi pedido?</summary><p>Depende del producto y la cantidad. Al cotizar te damos una fecha de entrega exacta. Si es urgente, dínoslo desde el primer mensaje.</p></details>
+      <details><summary>¿Necesito tener mi diseño listo?</summary><p>No. Hacemos logotipos, diseño publicitario y diseño digital. Si ya tienes tu diseño, mándalo por WhatsApp y lo revisamos.</p></details>
+      <details><summary>¿En qué formato mando mi archivo?</summary><p>Lo ideal es PDF, PNG en alta resolución o un archivo vectorial (AI o SVG). Si no estás seguro, mándalo como lo tengas y te decimos si sirve.</p></details>
+      <details><summary>¿Dónde están?</summary><p>En Guadalajara, Jalisco. <a href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener">Abre la ubicación en Google Maps</a>.</p></details>
+      <!-- PENDIENTE (datos del cliente): horario, formas de pago, envíos y tiempos de entrega por servicio -->
+    </div>
+  </div>
+</div></section>
+
+<section id="cotizar" class="lt"><div class="w" style="max-width:820px">
   <div class="c rv" style="display:flex;flex-direction:column;gap:var(--s4)">
     <div class="hd" style="margin:0"><h2>Pide tu <span class="gr">cotización</span></h2><p class="mu">Llena tres datos y se abre WhatsApp con tu mensaje listo. Tú solo das enviar.</p></div>
     <form id="fm" novalidate>
@@ -275,7 +363,7 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
     </form>
   </div></div></section>
 
-<section id="contacto" class="band dk last" data-sky="22"><div class="w">
+<section id="contacto" class="band dk last"><div class="w">
   <div class="hd rv"><h2>Visítanos y <span class="gr">contáctanos</span></h2><p class="mu">Estamos en Guadalajara, Jalisco. Escríbenos o pasa a conocernos.</p></div>
   <div class="cg2">
     <div class="c cc rv"><h3>📱 Contacto</h3><p>WhatsApp: <a class="gr" href="https://wa.me/523317770740" target="_blank" rel="noopener">33-17-77-07-40</a></p><p>Instagram: <a class="gr" href="https://instagram.com/colornauta_impresion" target="_blank" rel="noopener">@colornauta_impresion</a></p><p class="mu">Guadalajara, Jalisco, México</p><div style="display:flex;gap:var(--s2);align-items:center"><img src="img/whatsapp-qr.png" alt="Código QR para escribir por WhatsApp" width="112" height="112" style="border-radius:12px;background:#fff;padding:6px"><span class="mu">Escanea el código y escríbenos por WhatsApp</span></div><a class="btn o" href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener">📍 Abrir en Google Maps</a></div>
@@ -306,16 +394,22 @@ footer{padding:var(--s4) 0 calc(var(--s5) + 56px)}.fb{margin-top:var(--s4)}
 
 <script>
 var $=function(s){return document.querySelector(s)},B=document.body,H=document.documentElement;
-var SV=[["🎯","Diseño publicitario","#e91e7b"],["👕","Camisas impresas","#f5e942"],["💻","Diseño digital","#5bcef2"],["✂️","Corte de vinil","#7fbf4d"],["✨","Logotipos","#b570ab"],["🎁","Souvenirs","#6b7bbf"],["📒","Papelería y más","#fdb813"]];
+/* Servicios de diseño (para el formulario) y categorías del catálogo */
+var SV=[["","Diseño publicitario"],["","Logotipos"],["","Diseño digital"]];
+var CAT=[["Ropa","Ropa y textil","dtf","Camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado y vinil textil.",["dtf","ser","bor","vin","ban"]],
+["Papelería","Papelería","tar","Tarjetas, invitaciones, menús, libretas, sobres, hojas membretadas y volantes.",["tar","inv","men","lib","not","car","hoj","sob","com","vol"]],
+["Publicidad","Publicidad y señalética","lon","Lonas, vinil, microperforado, caballetes, luminosos, acrílico y cajas.",["lon","vad","mic","cab","lum","acr","caj","sel"]],
+["Souvenirs","Souvenirs y regalos","sub","Tazas y regalos sublimados, grabado láser, stickers, imanes y vinipiel.",["sub","las","sti","ima","vpi"]]];
+var GRP={};CAT.forEach(function(c){c[4].forEach(function(k){GRP[k]=c[0]})});
 var PR=[["vin","Publicidad","Corte de vinil","Cualquier color o efecto, incluye vinil textil.","Mínimo 20 cm"],["dtf","Publicidad","DTF","Impresión sobre cualquier superficie y camisas de cualquier color, con DTF o DTF UV.","Mínimo 12 piezas"],["sub","Publicidad","Sublimado","Personaliza tus souvenirs en full color con tu marca.","Mínimo 1 pieza"],["ser","Publicidad","Serigrafía","En bolsas, suéteres, camisas, vasos, plumas y más.","Mínimo 12 piezas"],["tar","Publicidad","Tarjetas","De presentación, con diseño personalizado y distintos terminados.","Mínimo 1000 piezas"],["lon","Publicidad","Lonas","Con dobles y ojillos, de cualquier medida. Pueden montarse en base.","Se mide por m²"],["inv","Papelería","Invitaciones","Para distintas ocasiones, con cualquier acabado y papel.","Mínimo 12 piezas"],["men","Papelería","Menús","En cartulina sulfatada con laminado mate o brillante y diseño personalizado.","Mínimo 12 piezas"],["lib","Papelería","Libretas","Personalizadas de 100 hojas o más, con cualquier acabado y papel.","Mínimo 12 piezas"],["not","Papelería","Notas","Para negocios en general, personalizadas según tus necesidades.","Mínimo 1000 piezas"],["car","Papelería","Carpetas","Corporativas con los colores de tu marca, en cartulina sulfatada gruesa con laminado mate.","Mínimo 12 piezas"],["hoj","Papelería","Hojas membretadas","Con el texto y diseño necesarios, en blanco y negro o a color.","Mínimo 1000 piezas"],["sob","Papelería","Sobres","En opalina delgada, personalizados con laminado mate.","Mínimo 1000 piezas"],["com","Papelería","Comandas","Ideales para cualquier negocio, en papel bond personalizado.","Mínimo 1000 piezas"],["sti","Publicidad","Stickers","Con cualquier acabado y suaje incluido, diseño personalizable.","Mínimo 1 pliego"],["vol","Publicidad","Volantes","Con la medida y el diseño que necesites, en offset o digital.","Mínimo 1000 piezas"],["cab","Publicidad","Caballetes","Resistentes, con lona en diseño personalizado.","Mínimo 1 pieza"],["ban","Publicidad","Banderines","Tela sublimada o en DTF, de gran calidad y diseño personalizado.","Mínimo 1 pieza"],["ima","Publicidad","Imanes","Con los acabados y el suaje personalizado que necesites.","Mínimo 50 piezas"],["bor","Publicidad","Bordados","En camisas, gorras, chamarras y cualquier souvenir.","Mínimo 12 piezas"],["sel","Publicidad","Sellos","De madera o automáticos, personalizados.","Mínimo 1 pieza"],["vpi","Publicidad","Vinipiel","Ideal para porta menús o agendas, con acabados personalizados.","Mínimo 30 piezas"],["mic","Publicidad","Vinil microperforado","Ideal para cristales o tu auto, con diseños de alta calidad.","Mínimo 12 piezas"],["vad","Publicidad","Vinil adhesivo","Para todo lo que necesites, en alta o media resolución.","Se mide por m²"],["caj","Publicidad","Cajas","Con medidas y forma personalizada, de caple o cartón corrugado.","Mínimo 500 piezas"],["las","Publicidad","Láser","Grabado y corte láser para tus souvenirs. Diseñamos tu corte.","Mínimo 12 piezas"],["lum","Publicidad","Luminosos","Anuncios con iluminación para tu logo o publicitario.","A tu medida"],["acr","Publicidad","Acrílico","Para tus publicitarios o menús, con diferentes acabados.","A tu medida"]];
 
 var TH=[["colornauta","#d81b72","Colornauta"],["cosmos","#151030","Cosmos"],["aurora","#6f4fe8","Aurora"],["sunset","#d9433c","Atardecer"],["mint","#0b8f6c","Menta"]];
-$("#sv").innerHTML=SV.map(function(x){return '<div class="c sv rv"><div class="ic" style="--k:'+x[2]+'" aria-hidden="true">'+x[0]+'</div><h3>'+x[1]+'</h3></div>'}).join("");
+$("#sv").innerHTML=CAT.map(function(x){return '<a class="c cat rv" href="#productos" data-v="'+x[0]+'"><span class="im"><img src="img/productos/'+x[2]+'.webp" alt="" loading="lazy" decoding="async" width="400" height="300"></span><h3>'+x[1]+'</h3><p class="mu">'+x[3]+'</p><span class="go">Ver '+x[4].length+' productos <span aria-hidden="true">→</span></span></a>'}).join("");
 
 var WA="https://wa.me/523317770740";
 (function(){var sel=$("#s"),g1=document.createElement("optgroup"),g2=document.createElement("optgroup");g1.label="Productos";g2.label="Servicios";
 PR.map(function(x){return x[2]}).sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(n){g1.appendChild(new Option(n,n))});
-SV.forEach(function(x){g2.appendChild(new Option(x[1],x[1]))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)})();
+g2.label="Diseño";SV.forEach(function(x){g2.appendChild(new Option(x[1],x[1]))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)})();
 $("#rt").innerHTML=TH.map(function(x){return '<button class="sw" title="'+x[2]+'" aria-label="Tema '+x[2]+'" data-v="'+x[0]+'" style="background:'+x[1]+'"></button>'}).join("");
 /* cielo: estrellas idénticas redondeadas + puntos, en cuadrícula con variación para evitar encimados */
 var K=["#fdb813","#f5e942","#fdb813","#f5e942"],D=["#5bcef2","#e91e7b","#b570ab","#6b7bbf","#7fbf4d"];
@@ -362,12 +456,14 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,idle=function(f){w
 /* ===== Catálogo: las 28 tarjetas se crean una vez; la imagen se decodifica al acercarse ===== */
 var cur="Todos",all=false,CARDS=[],IMG={};
 function show(){CARDS.forEach(function(c,i){c.hidden=!(cur=="Todos"?(all||i<8):c.dataset.c==cur)});$("#mr").style.display=(cur=="Todos"&&!all)?"":"none"}
-$("#tb").innerHTML=["Todos","Papelería","Publicidad"].map(function(t){return '<button class="ch'+(t==cur?' on':'')+'" data-v="'+t+'">'+t+'</button>'}).join("");
-$("#tb").onclick=function(e){if(e.target.dataset.v){cur=e.target.dataset.v;document.querySelectorAll("#tb .ch").forEach(function(b){b.classList.toggle("on",b.dataset.v==cur)});show()}};
+$("#tb").innerHTML=["Todos"].concat(CAT.map(function(c){return c[0]})).map(function(t){return '<button class="ch'+(t==cur?' on':'')+'" data-v="'+t+'" aria-pressed="'+(t==cur)+'">'+t+'</button>'}).join("");
+function setCat(v){cur=v;document.querySelectorAll("#tb .ch").forEach(function(b){var on=b.dataset.v==cur;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(CARDS.length)show()}
+$("#tb").onclick=function(e){if(e.target.dataset.v)setCat(e.target.dataset.v)};
+$("#sv").onclick=function(e){var a=e.target.closest(".cat");if(a)setCat(a.dataset.v)};
 $("#mr").onclick=function(){all=true;show()};
 function build(){try{IMG=JSON.parse($("#imgs").textContent)}catch(x){}
 var f=document.createDocumentFragment();
-PR.forEach(function(x){var a=document.createElement("article");a.className="c pr";a.dataset.c=x[1];a.dataset.k=x[0];a.innerHTML='<div class="im sk"><img alt="'+x[2]+'" decoding="async"></div><h3>'+x[2]+'</h3><p class="mu">'+x[3]+'</p><div class="ft"><span class="tag">'+x[4]+'</span><a class="q" target="_blank" rel="noopener" href="'+WA+'?text='+encodeURIComponent("Hola Colornauta, quiero cotizar: "+x[2]+".")+'" aria-label="Cotizar '+x[2]+' por WhatsApp">Cotizar</a></div>';f.appendChild(a);CARDS.push(a)});
+PR.forEach(function(x){var a=document.createElement("article");a.className="c pr";a.dataset.c=GRP[x[0]]||x[1];a.dataset.k=x[0];a.innerHTML='<div class="im sk"><img alt="'+x[2]+'" decoding="async"></div><h3>'+x[2]+'</h3><p class="mu">'+x[3]+'</p><div class="ft"><span class="tag">'+x[4]+'</span><a class="q" target="_blank" rel="noopener" href="'+WA+'?text='+encodeURIComponent("Hola Colornauta, quiero cotizar: "+x[2]+".")+'" aria-label="Cotizar '+x[2]+' por WhatsApp">Cotizar</a></div>';f.appendChild(a);CARDS.push(a)});
 $("#pr").replaceChildren(f);show();reg();
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var im=x.target.querySelector("img");im.onload=function(){im.parentNode.classList.remove("sk");im.classList.add("in")};im.src=IMG[x.target.dataset.k]||""})},{rootMargin:"300px"});
 CARDS.forEach(function(c){io.observe(c)})}
