@@ -15,6 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Colornauta","slogan":"Tu estilo, impreso","description":"Imprenta y personalización: diseño publicitario, camisas impresas, DTF, corte de vinil, logotipos, acrílico y souvenirs.","telephone":"+52 33 1777 0740","image":"img/og-colornauta.jpg","address":{"@type":"PostalAddress","addressLocality":"Guadalajara","addressRegion":"Jalisco","addressCountry":"MX"},"hasMap":"https://maps.app.goo.gl/QzzYcXcDXMznFPUx8","sameAs":["https://instagram.com/colornauta_impresion"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d8fe0'/%3E%3Ccircle cx='50' cy='48' r='32' fill='%238fe0fb'/%3E%3Ccircle cx='40' cy='48' r='5' fill='%23e91e7b'/%3E%3Cpath d='M52 56q8 8 16 0z' fill='%23e91e7b'/%3E%3C/svg%3E">
+<link rel="preload" href="data/sitio.json" as="fetch" crossorigin>
+<link rel="preload" href="data/productos.json" as="fetch" crossorigin>
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Fuentes alojadas en el sitio (variables, subconjunto latino): sin peticiones a Google */
@@ -283,6 +285,23 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
 .fg{grid-template-columns:1.4fr 1fr 1fr;align-items:start;gap:var(--s4);padding-top:var(--s4)}
 .fn ul{flex-direction:column}.fn h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
 @media(max-width:780px){.fg{grid-template-columns:1fr 1fr}.fl{grid-column:1/-1}}
+/* precios y formas de pago (datos editables desde /admin) */
+.pz{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:.95rem;margin:0}
+.pz b{font-size:1.1rem}.pz .ef{color:#7ee2a8;font-weight:700;font-size:.85rem}
+.lt .pz .ef{color:#0b8f4f}
+.pg{margin-top:var(--s4);display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:var(--s4);align-items:start}
+.pgh{display:flex;flex-direction:column;gap:var(--s1)}.pgh h3{font-size:1.5rem}
+.pgl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s2)}
+.pgl li{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent);border:1px solid color-mix(in srgb,var(--tx) 10%,transparent)}
+.pgl li span{font-size:.875rem;line-height:1.4}
+.pgl li.dc{border-color:color-mix(in srgb,#0b8f4f 45%,transparent);background:color-mix(in srgb,#19c37d 9%,transparent)}
+.pgl em{position:absolute;top:10px;right:10px;font-style:normal;font-weight:700;font-size:.75rem;color:#fff;background:#0b8f4f;border-radius:999px;padding:2px 8px}
+.pgl li.dc b{padding-right:58px}
+@media(max-width:780px){.pg{grid-template-columns:1fr;gap:var(--s2)}}
+.dz{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}.dz p{margin:0}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1)}
+.sl li{display:flex;gap:6px;align-items:baseline;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--tx)}
+.sl span{font-size:.85rem;color:var(--mu)}
 </style>
 </head>
 <body data-style="glass" data-udg="on" data-lite="off">
@@ -290,7 +309,7 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
 
 <header class="bar">
   <a class="logo" href="#inicio" aria-label="Colornauta, inicio"><b>C</b><b>o</b><b>l</b><b>o</b><b>r</b><span>nauta</span></a>
-  <nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
+  <nav id="nv" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#pagos">Pagos</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
   <button id="mb" aria-label="Abrir menú" aria-expanded="false">☰</button>
 </header>
 
@@ -330,7 +349,7 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
 <section id="servicios" class="lt"><div class="w">
   <div class="hd rv"><h2>¿Qué <span class="gr">imprimimos</span>?</h2><p class="mu">Elige una categoría y te mostramos los productos, con su pedido mínimo.</p></div>
   <div class="cats" id="sv"></div>
-  <p class="dz rv"><b>¿No tienes diseño?</b> Lo hacemos por ti: logotipos, diseño publicitario y diseño digital.</p>
+  <div class="dz rv"><p><b>¿No tienes diseño?</b> Lo hacemos por ti.</p><ul class="sl" id="sl"></ul></div>
 </div></section>
 
 <section id="productos" class="band dk"><div class="w">
@@ -345,8 +364,12 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
   <ol class="steps">
     <li class="c rv"><span class="n">1</span><h3>Cuéntanos tu idea</h3><p class="mu">Escríbenos por WhatsApp qué quieres, cuántas piezas y para cuándo. Si tienes diseño, mándalo.</p></li>
     <li class="c rv"><span class="n">2</span><h3>Aprueba tu prueba</h3><p class="mu">Te enviamos precio, fecha de entrega y una prueba digital. No imprimimos nada sin tu visto bueno.</p></li>
-    <li class="c rv"><span class="n">3</span><h3>Recoge tu pedido</h3><p class="mu">Te avisamos cuando esté listo para que pases por él en Guadalajara.</p></li>
+    <li class="c rv"><span class="n">3</span><h3>Paga y recoge</h3><p class="mu">Te avisamos cuando esté listo. Paga como prefieras y pasa por él en Guadalajara.</p></li>
   </ol>
+  <div class="pg c rv" id="pagos">
+    <div class="pgh"><h3>Formas de pago</h3><p class="mu" id="pgx">Aceptamos efectivo, transferencia y tarjeta.</p></div>
+    <ul class="pgl" id="pgl"></ul>
+  </div>
 </div></section>
 
 <section id="dudas" class="band dk"><div class="w">
@@ -359,6 +382,7 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
     <div class="faq rv">
       <h2>Preguntas <span class="gr">frecuentes</span></h2>
       <details><summary>¿Cuál es el pedido mínimo?</summary><p>Depende del producto. Sublimado, sellos, caballetes y banderines van desde 1 pieza; DTF, serigrafía y bordado desde 12; tarjetas, volantes y hojas membretadas desde 1000. Cada producto del catálogo muestra su mínimo.</p></details>
+      <details><summary>¿Qué formas de pago aceptan?</summary><p id="fqp">Efectivo, transferencia y tarjeta.</p></details>
       <details><summary>¿Cuánto tarda mi pedido?</summary><p>Depende del producto y la cantidad. Al cotizar te damos una fecha de entrega exacta. Si es urgente, dínoslo desde el primer mensaje.</p></details>
       <details><summary>¿Necesito tener mi diseño listo?</summary><p>No. Hacemos logotipos, diseño publicitario y diseño digital. Si ya tienes tu diseño, mándalo por WhatsApp y lo revisamos.</p></details>
       <details><summary>¿En qué formato mando mi archivo?</summary><p>Lo ideal es PDF, PNG en alta resolución o un archivo vectorial (AI o SVG). Si no estás seguro, mándalo como lo tengas y te decimos si sirve.</p></details>
@@ -426,24 +450,23 @@ main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 10
 
 <script>
 var $=function(s){return document.querySelector(s)},B=document.body,H=document.documentElement;
-/* Servicios de diseño (para el formulario) y categorías del catálogo */
-var SV=[["","Diseño publicitario"],["","Logotipos"],["","Diseño digital"]];
-var CAT=[["Ropa","Ropa y textil","dtf","Camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado y vinil textil.",["dtf","ser","bor","vin","ban"]],
-["Papelería","Papelería","tar","Tarjetas, invitaciones, menús, libretas, sobres, hojas membretadas y volantes.",["tar","inv","men","lib","not","car","hoj","sob","com","vol"]],
-["Publicidad","Publicidad y señalética","lon","Lonas, vinil, microperforado, caballetes, luminosos, acrílico y cajas.",["lon","vad","mic","cab","lum","acr","caj","sel"]],
-["Souvenirs","Souvenirs y regalos","sub","Tazas y regalos sublimados, grabado láser, stickers, imanes y vinipiel.",["sub","las","sti","ima","vpi"]]];
-var GRP={};CAT.forEach(function(c){c[4].forEach(function(k){GRP[k]=c[0]})});
-var PR=[["vin","Publicidad","Corte de vinil","Cualquier color o efecto, incluye vinil textil.","Mínimo 20 cm"],["dtf","Publicidad","DTF","Impresión sobre cualquier superficie y camisas de cualquier color, con DTF o DTF UV.","Mínimo 12 piezas"],["sub","Publicidad","Sublimado","Personaliza tus souvenirs en full color con tu marca.","Mínimo 1 pieza"],["ser","Publicidad","Serigrafía","En bolsas, suéteres, camisas, vasos, plumas y más.","Mínimo 12 piezas"],["tar","Publicidad","Tarjetas","De presentación, con diseño personalizado y distintos terminados.","Mínimo 1000 piezas"],["lon","Publicidad","Lonas","Con dobles y ojillos, de cualquier medida. Pueden montarse en base.","Se mide por m²"],["inv","Papelería","Invitaciones","Para distintas ocasiones, con cualquier acabado y papel.","Mínimo 12 piezas"],["men","Papelería","Menús","En cartulina sulfatada con laminado mate o brillante y diseño personalizado.","Mínimo 12 piezas"],["lib","Papelería","Libretas","Personalizadas de 100 hojas o más, con cualquier acabado y papel.","Mínimo 12 piezas"],["not","Papelería","Notas","Para negocios en general, personalizadas según tus necesidades.","Mínimo 1000 piezas"],["car","Papelería","Carpetas","Corporativas con los colores de tu marca, en cartulina sulfatada gruesa con laminado mate.","Mínimo 12 piezas"],["hoj","Papelería","Hojas membretadas","Con el texto y diseño necesarios, en blanco y negro o a color.","Mínimo 1000 piezas"],["sob","Papelería","Sobres","En opalina delgada, personalizados con laminado mate.","Mínimo 1000 piezas"],["com","Papelería","Comandas","Ideales para cualquier negocio, en papel bond personalizado.","Mínimo 1000 piezas"],["sti","Publicidad","Stickers","Con cualquier acabado y suaje incluido, diseño personalizable.","Mínimo 1 pliego"],["vol","Publicidad","Volantes","Con la medida y el diseño que necesites, en offset o digital.","Mínimo 1000 piezas"],["cab","Publicidad","Caballetes","Resistentes, con lona en diseño personalizado.","Mínimo 1 pieza"],["ban","Publicidad","Banderines","Tela sublimada o en DTF, de gran calidad y diseño personalizado.","Mínimo 1 pieza"],["ima","Publicidad","Imanes","Con los acabados y el suaje personalizado que necesites.","Mínimo 50 piezas"],["bor","Publicidad","Bordados","En camisas, gorras, chamarras y cualquier souvenir.","Mínimo 12 piezas"],["sel","Publicidad","Sellos","De madera o automáticos, personalizados.","Mínimo 1 pieza"],["vpi","Publicidad","Vinipiel","Ideal para porta menús o agendas, con acabados personalizados.","Mínimo 30 piezas"],["mic","Publicidad","Vinil microperforado","Ideal para cristales o tu auto, con diseños de alta calidad.","Mínimo 12 piezas"],["vad","Publicidad","Vinil adhesivo","Para todo lo que necesites, en alta o media resolución.","Se mide por m²"],["caj","Publicidad","Cajas","Con medidas y forma personalizada, de caple o cartón corrugado.","Mínimo 500 piezas"],["las","Publicidad","Láser","Grabado y corte láser para tus souvenirs. Diseñamos tu corte.","Mínimo 12 piezas"],["lum","Publicidad","Luminosos","Anuncios con iluminación para tu logo o publicitario.","A tu medida"],["acr","Publicidad","Acrílico","Para tus publicitarios o menús, con diferentes acabados.","A tu medida"]];
+/* ===== Datos: se leen de data/sitio.json y data/productos.json (editables desde /admin) ===== */
+var SITE=null,SV=[],CAT=[],PR=[],WA="https://wa.me/523317770740";
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function mx(n){var r=Math.round(n*100)/100,e=Math.floor(r),c=Math.round((r-e)*100),s=String(e).replace(/\B(?=(\d{3})+(?!\d))/g,",");return "$"+s+(c?"."+(c<10?"0":"")+c:"")}
+function fee(){return SITE&&+SITE.pagos.comisionTarjeta||0}
+function cash(n){return n*(1-fee()/100)}
+function pct(){return String(Math.round(fee()*100)/100)+"%"}
 
 var TH=[["colornauta","#d81b72","Colornauta"],["cosmos","#151030","Cosmos"],["aurora","#6f4fe8","Aurora"],["sunset","#d9433c","Atardecer"],["mint","#0b8f6c","Menta"]];
-$("#sv").innerHTML=CAT.map(function(x){return '<a class="c cat rv" href="#productos" data-v="'+x[0]+'"><span class="im"><img src="img/productos/'+x[2]+'.webp" alt="" loading="lazy" decoding="async" width="400" height="300"></span><h3>'+x[1]+'</h3><p class="mu">'+x[3]+'</p><span class="go">Ver '+x[4].length+' productos <span aria-hidden="true">→</span></span></a>'}).join("");
+function renderCats(){$("#sv").innerHTML=CAT.map(function(c){var n=PR.filter(function(p){return p.categoria==c.id}).length;return '<a class="c cat rv in" href="#productos" data-v="'+esc(c.id)+'"><span class="im"><img src="'+esc(c.imagen)+'" alt="" loading="lazy" decoding="async" width="400" height="300"></span><h3>'+esc(c.nombre)+'</h3><p class="mu">'+esc(c.descripcion)+'</p><span class="go">Ver '+n+' productos <span aria-hidden="true">→</span></span></a>'}).join("");
+$("#tb").innerHTML=["Todos"].concat(CAT.map(function(c){return c.id})).map(function(t){return '<button class="ch'+(t==cur?' on':'')+'" data-v="'+esc(t)+'" aria-pressed="'+(t==cur)+'">'+esc(t)+'</button>'}).join("")}
 
-var WA="https://wa.me/523317770740";
 var LATER=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:2000})}:function(f){setTimeout(f,200)};
 /* el selector del formulario se llena cuando el navegador está libre (ordenar con localeCompare cuesta ~150 ms en móviles) */
-LATER(function(){var sel=$("#s"),g1=document.createElement("optgroup"),g2=document.createElement("optgroup");g1.label="Productos";g2.label="Servicios";
-PR.map(function(x){return x[2]}).sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(n){g1.appendChild(new Option(n,n))});
-g2.label="Diseño";SV.forEach(function(x){g2.appendChild(new Option(x[1],x[1]))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)});
+function fillSelect(){var sel=$("#s"),g1=document.createElement("optgroup"),g2=document.createElement("optgroup");g1.label="Productos";g2.label="Servicios";
+PR.map(function(x){return x.nombre}).sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(n){g1.appendChild(new Option(n,n))});
+g2.label="Diseño";SV.forEach(function(x){g2.appendChild(new Option(x.nombre,x.nombre))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)}
 $("#rt").innerHTML=TH.map(function(x){return '<button class="sw" title="'+x[2]+'" aria-label="Tema '+x[2]+'" data-v="'+x[0]+'" style="background:'+x[1]+'"></button>'}).join("");
 /* cielo: estrellas idénticas redondeadas + puntos, en cuadrícula con variación para evitar encimados */
 var K=["#fdb813","#f5e942","#fdb813","#f5e942"],D=["#5bcef2","#e91e7b","#b570ab","#6b7bbf","#7fbf4d"];
@@ -490,18 +513,17 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(a)
 function cl2(v,a,b){return Math.max(a,Math.min(b,v))}function px(v){return v.toFixed(1)+"px"}
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,idle=function(f){window.requestIdleCallback?requestIdleCallback(f,{timeout:800}):setTimeout(f,60)};
 /* ===== Catálogo: las 28 tarjetas se crean una vez; la imagen se decodifica al acercarse ===== */
-var cur="Todos",all=false,CARDS=[],IMG={};
+var cur="Todos",all=false,CARDS=[];
 function show(){CARDS.forEach(function(c,i){c.hidden=!(cur=="Todos"?(all||i<8):c.dataset.c==cur)});$("#mr").style.display=(cur=="Todos"&&!all)?"":"none"}
-$("#tb").innerHTML=["Todos"].concat(CAT.map(function(c){return c[0]})).map(function(t){return '<button class="ch'+(t==cur?' on':'')+'" data-v="'+t+'" aria-pressed="'+(t==cur)+'">'+t+'</button>'}).join("");
 function setCat(v){cur=v;document.querySelectorAll("#tb .ch").forEach(function(b){var on=b.dataset.v==cur;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});if(CARDS.length)show()}
 $("#tb").onclick=function(e){if(e.target.dataset.v)setCat(e.target.dataset.v)};
 $("#sv").onclick=function(e){var a=e.target.closest(".cat");if(a)setCat(a.dataset.v)};
 $("#mr").onclick=function(){all=true;show()};
-function build(){try{IMG=JSON.parse($("#imgs").textContent)}catch(x){}
-var f=document.createDocumentFragment();
-PR.forEach(function(x){var a=document.createElement("article");a.className="c pr";a.dataset.c=GRP[x[0]]||x[1];a.dataset.k=x[0];a.innerHTML='<div class="im sk"><img alt="'+x[2]+'" decoding="async"></div><h3>'+x[2]+'</h3><p class="mu">'+x[3]+'</p><div class="ft"><span class="tag">'+x[4]+'</span><a class="q" target="_blank" rel="noopener" href="'+WA+'?text='+encodeURIComponent("Hola Colornauta, quiero cotizar: "+x[2]+".")+'" aria-label="Cotizar '+x[2]+' por WhatsApp">Cotizar</a></div>';f.appendChild(a);CARDS.push(a)});
-$("#pr").replaceChildren(f);show();reg();
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var im=x.target.querySelector("img");im.onload=function(){im.parentNode.classList.remove("sk");im.classList.add("in")};im.src=IMG[x.target.dataset.k]||""})},{rootMargin:"300px"});
+function priceHTML(p){var v=+p.precioDesde;if(!v)return "";var u=p.unidad?" "+esc(p.unidad):"";return '<p class="pz"><span>Desde <b>'+mx(v)+'</b>'+u+'</span>'+(fee()?'<span class="ef">'+mx(cash(v))+' en efectivo</span>':'')+'</p>'}
+function build(){var f=document.createDocumentFragment();CARDS=[];
+PR.forEach(function(x){var a=document.createElement("article");a.className="c pr";a.dataset.c=x.categoria;a.innerHTML='<div class="im sk"><img alt="'+esc(x.nombre)+'" decoding="async" width="400" height="300"></div><h3>'+esc(x.nombre)+'</h3><p class="mu">'+esc(x.descripcion)+'</p>'+priceHTML(x)+'<div class="ft">'+(x.minimo?'<span class="tag">'+esc(x.minimo)+'</span>':'')+'<a class="q" target="_blank" rel="noopener" href="'+WA+'?text='+encodeURIComponent("Hola Colornauta, quiero cotizar: "+x.nombre+".")+'" aria-label="Cotizar '+esc(x.nombre)+' por WhatsApp">Cotizar</a></div>';a._src=x.imagen||"";f.appendChild(a);CARDS.push(a)});
+$("#pr").replaceChildren(f);$("#pr").removeAttribute("aria-busy");show();reg();
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var im=x.target.querySelector("img");im.onload=function(){im.parentNode.classList.remove("sk");im.classList.add("in")};im.onerror=function(){im.parentNode.classList.remove("sk")};im.src=x.target._src})},{rootMargin:"300px"});
 CARDS.forEach(function(c){io.observe(c)})}
 /* ===== Liquid glass optimizado: geometría en caché, solo se simula lo visible, lo cercano al cursor o lo que aún se asienta ===== */
 var LQ=[],VIS=[],PT={x:-9999,y:-9999,vx:0,vy:0,t:0},run=false,last=0,frame=0,EMA=16,slow=0,gOn=false,rz,
@@ -562,8 +584,17 @@ if(S.l==null&&navigator.connection&&navigator.connection.saveData)S.l="on";
 setTimeout(function(){var n=0,s=0,p=0;(function f(t){if(document.hidden)p=0;else{if(p&&t-p<120){s+=t-p;n++}p=t}if(n<45)requestAnimationFrame(f);else if(s/n>27&&!S.lm&&B.dataset.lite!="on"){S.l="on";ap()}})(performance.now())},1500);
 var _ap=ap;ap=function(){_ap();if(B.dataset.style!="liquid")clean();liq()};
 reg();ap();
-(document.readyState=="loading"?function(f){addEventListener("DOMContentLoaded",f)}:function(f){f()})(function(){idle(build)});
+/* ===== Carga de datos y pintado de catálogo, servicios y pagos ===== */
+function renderServ(){$("#sl").innerHTML=SV.map(function(x){return '<li title="'+esc(x.descripcion)+'"><b>'+esc(x.nombre)+'</b>'+(+x.precioDesde?'<span>desde '+mx(+x.precioDesde)+'</span>':'')+'</li>'}).join("")}
+function renderPagos(){var P=SITE.pagos,M=P.metodos.filter(function(m){return m.activo!==false});
+$("#pgx").textContent=fee()?P.explicacion+" Hoy es de "+pct()+".":P.explicacion;
+$("#pgl").innerHTML=M.map(function(m){return '<li'+(m.descuento&&fee()?' class="dc"':'')+'><b>'+esc(m.nombre)+'</b><span class="mu">'+esc(m.detalle)+'</span>'+(m.descuento&&fee()?'<em>−'+pct()+'</em>':'')+'</li>'}).join("");
+$("#fqp").textContent="Aceptamos "+M.map(function(m){var n=m.nombre;return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(n)?n.charAt(0).toLowerCase()+n.slice(1):n}).join(", ").replace(/, ([^,]*)$/," y $1")+"."+(fee()?" Pagando en efectivo, transferencia o depósito te descontamos el "+pct()+" que cobra el banco por tarjeta.":"")}
+function useData(sitio,prod){SITE=sitio;var N=sitio.negocio||{};if(N.whatsapp)WA="https://wa.me/"+String(N.whatsapp).replace(/\D/g,"");
+CAT=(sitio.categorias||[]);SV=(sitio.servicios||[]).filter(function(x){return x.activo!==false});PR=(prod.productos||[]).filter(function(x){return x.activo!==false});
+renderCats();renderServ();renderPagos();idle(build);LATER(fillSelect)}
+function getJSON(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw Error(u);return r.json()})}
+Promise.all([getJSON("data/sitio.json"),getJSON("data/productos.json")]).then(function(r){useData(r[0],r[1])}).catch(function(e){$("#pr").innerHTML='<p class="mu" style="text-align:center">No pudimos cargar el catálogo. Escríbenos por WhatsApp y te lo mandamos.</p>';console.error(e)});
 </script>
-<script type="application/json" id="imgs">{"inv": "img/productos/inv.webp", "lib": "img/productos/lib.webp", "not": "img/productos/not.webp", "car": "img/productos/car.webp", "hoj": "img/productos/hoj.webp", "men": "img/productos/men.webp", "sob": "img/productos/sob.webp", "com": "img/productos/com.webp", "tar": "img/productos/tar.webp", "sti": "img/productos/sti.webp", "lon": "img/productos/lon.webp", "vol": "img/productos/vol.webp", "cab": "img/productos/cab.webp", "ban": "img/productos/ban.webp", "ima": "img/productos/ima.webp", "bor": "img/productos/bor.webp", "vin": "img/productos/vin.webp", "sel": "img/productos/sel.webp", "sub": "img/productos/sub.webp", "dtf": "img/productos/dtf.webp", "vpi": "img/productos/vpi.webp", "caj": "img/productos/caj.webp", "vad": "img/productos/vad.webp", "las": "img/productos/las.webp", "ser": "img/productos/ser.webp", "lum": "img/productos/lum.webp", "acr": "img/productos/acr.webp", "mic": "img/productos/mic.webp"}</script>
 </body>
 </html>

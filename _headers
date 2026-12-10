@@ -1,0 +1,10 @@
+# Encabezados para Cloudflare Pages o Netlify (los dos leen este archivo)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800
+/data/*
+  Cache-Control: no-cache
+/admin/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

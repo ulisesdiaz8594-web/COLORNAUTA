@@ -1,0 +1,110 @@
+{
+  "negocio": {
+    "nombre": "Colornauta",
+    "whatsapp": "523317770740",
+    "whatsappVisible": "33 1777 0740",
+    "instagram": "colornauta_impresion",
+    "mapa": "https://maps.app.goo.gl/QzzYcXcDXMznFPUx8",
+    "ciudad": "Guadalajara, Jalisco"
+  },
+  "pagos": {
+    "comisionTarjeta": 4.18,
+    "explicacion": "Al pagar con tarjeta, el banco nos cobra una comisión. Si pagas en efectivo o por transferencia, te descontamos ese mismo porcentaje.",
+    "metodos": [
+      {
+        "nombre": "Efectivo",
+        "detalle": "En el local, al recoger tu pedido.",
+        "descuento": true,
+        "activo": true
+      },
+      {
+        "nombre": "Transferencia (SPEI)",
+        "detalle": "Te enviamos la CLABE por WhatsApp.",
+        "descuento": true,
+        "activo": true
+      },
+      {
+        "nombre": "Depósito en OXXO o tiendas",
+        "detalle": "Te damos el número de tarjeta para depositar.",
+        "descuento": true,
+        "activo": true
+      },
+      {
+        "nombre": "CoDi / DiMo",
+        "detalle": "Pago desde la app de tu banco con tu celular.",
+        "descuento": true,
+        "activo": true
+      },
+      {
+        "nombre": "Tarjeta de débito",
+        "detalle": "Visa, Mastercard y Carnet.",
+        "descuento": false,
+        "activo": true
+      },
+      {
+        "nombre": "Tarjeta de crédito",
+        "detalle": "Visa, Mastercard y American Express.",
+        "descuento": false,
+        "activo": true
+      },
+      {
+        "nombre": "Link de pago",
+        "detalle": "Paga en línea con tarjeta desde un enlace que te mandamos.",
+        "descuento": false,
+        "activo": true
+      },
+      {
+        "nombre": "Meses sin intereses",
+        "detalle": "Con tarjetas participantes, en compras mayores.",
+        "descuento": false,
+        "activo": false
+      }
+    ]
+  },
+  "categorias": [
+    {
+      "id": "Ropa",
+      "nombre": "Ropa y textil",
+      "descripcion": "Camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado y vinil textil.",
+      "imagen": "img/productos/dtf.webp"
+    },
+    {
+      "id": "Papelería",
+      "nombre": "Papelería",
+      "descripcion": "Tarjetas, invitaciones, menús, libretas, sobres, hojas membretadas y volantes.",
+      "imagen": "img/productos/tar.webp"
+    },
+    {
+      "id": "Publicidad",
+      "nombre": "Publicidad y señalética",
+      "descripcion": "Lonas, vinil, microperforado, caballetes, luminosos, acrílico y cajas.",
+      "imagen": "img/productos/lon.webp"
+    },
+    {
+      "id": "Souvenirs",
+      "nombre": "Souvenirs y regalos",
+      "descripcion": "Tazas y regalos sublimados, grabado láser, stickers, imanes y vinipiel.",
+      "imagen": "img/productos/sub.webp"
+    }
+  ],
+  "servicios": [
+    {
+      "nombre": "Diseño publicitario",
+      "descripcion": "Flyers, lonas, publicaciones y material para tu marca.",
+      "precioDesde": null,
+      "activo": true
+    },
+    {
+      "nombre": "Logotipos",
+      "descripcion": "Creamos o redibujamos el logo de tu negocio.",
+      "precioDesde": null,
+      "activo": true
+    },
+    {
+      "nombre": "Diseño digital",
+      "descripcion": "Piezas para redes sociales y medios digitales.",
+      "precioDesde": null,
+      "activo": true
+    }
+  ]
+}

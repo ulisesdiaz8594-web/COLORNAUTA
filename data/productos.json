@@ -1,0 +1,312 @@
+{
+  "productos": [
+    {
+      "id": "vin",
+      "nombre": "Corte de vinil",
+      "categoria": "Ropa",
+      "descripcion": "Cualquier color o efecto, incluye vinil textil.",
+      "minimo": "Mínimo 20 cm",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/vin.webp",
+      "activo": true
+    },
+    {
+      "id": "dtf",
+      "nombre": "DTF",
+      "categoria": "Ropa",
+      "descripcion": "Impresión sobre cualquier superficie y camisas de cualquier color, con DTF o DTF UV.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/dtf.webp",
+      "activo": true
+    },
+    {
+      "id": "sub",
+      "nombre": "Sublimado",
+      "categoria": "Souvenirs",
+      "descripcion": "Personaliza tus souvenirs en full color con tu marca.",
+      "minimo": "Mínimo 1 pieza",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/sub.webp",
+      "activo": true
+    },
+    {
+      "id": "ser",
+      "nombre": "Serigrafía",
+      "categoria": "Ropa",
+      "descripcion": "En bolsas, suéteres, camisas, vasos, plumas y más.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/ser.webp",
+      "activo": true
+    },
+    {
+      "id": "tar",
+      "nombre": "Tarjetas",
+      "categoria": "Papelería",
+      "descripcion": "De presentación, con diseño personalizado y distintos terminados.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/tar.webp",
+      "activo": true
+    },
+    {
+      "id": "lon",
+      "nombre": "Lonas",
+      "categoria": "Publicidad",
+      "descripcion": "Con dobles y ojillos, de cualquier medida. Pueden montarse en base.",
+      "minimo": "Se mide por m²",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/lon.webp",
+      "activo": true
+    },
+    {
+      "id": "inv",
+      "nombre": "Invitaciones",
+      "categoria": "Papelería",
+      "descripcion": "Para distintas ocasiones, con cualquier acabado y papel.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/inv.webp",
+      "activo": true
+    },
+    {
+      "id": "men",
+      "nombre": "Menús",
+      "categoria": "Papelería",
+      "descripcion": "En cartulina sulfatada con laminado mate o brillante y diseño personalizado.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/men.webp",
+      "activo": true
+    },
+    {
+      "id": "lib",
+      "nombre": "Libretas",
+      "categoria": "Papelería",
+      "descripcion": "Personalizadas de 100 hojas o más, con cualquier acabado y papel.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/lib.webp",
+      "activo": true
+    },
+    {
+      "id": "not",
+      "nombre": "Notas",
+      "categoria": "Papelería",
+      "descripcion": "Para negocios en general, personalizadas según tus necesidades.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/not.webp",
+      "activo": true
+    },
+    {
+      "id": "car",
+      "nombre": "Carpetas",
+      "categoria": "Papelería",
+      "descripcion": "Corporativas con los colores de tu marca, en cartulina sulfatada gruesa con laminado mate.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/car.webp",
+      "activo": true
+    },
+    {
+      "id": "hoj",
+      "nombre": "Hojas membretadas",
+      "categoria": "Papelería",
+      "descripcion": "Con el texto y diseño necesarios, en blanco y negro o a color.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/hoj.webp",
+      "activo": true
+    },
+    {
+      "id": "sob",
+      "nombre": "Sobres",
+      "categoria": "Papelería",
+      "descripcion": "En opalina delgada, personalizados con laminado mate.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/sob.webp",
+      "activo": true
+    },
+    {
+      "id": "com",
+      "nombre": "Comandas",
+      "categoria": "Papelería",
+      "descripcion": "Ideales para cualquier negocio, en papel bond personalizado.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/com.webp",
+      "activo": true
+    },
+    {
+      "id": "sti",
+      "nombre": "Stickers",
+      "categoria": "Souvenirs",
+      "descripcion": "Con cualquier acabado y suaje incluido, diseño personalizable.",
+      "minimo": "Mínimo 1 pliego",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/sti.webp",
+      "activo": true
+    },
+    {
+      "id": "vol",
+      "nombre": "Volantes",
+      "categoria": "Papelería",
+      "descripcion": "Con la medida y el diseño que necesites, en offset o digital.",
+      "minimo": "Mínimo 1000 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/vol.webp",
+      "activo": true
+    },
+    {
+      "id": "cab",
+      "nombre": "Caballetes",
+      "categoria": "Publicidad",
+      "descripcion": "Resistentes, con lona en diseño personalizado.",
+      "minimo": "Mínimo 1 pieza",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/cab.webp",
+      "activo": true
+    },
+    {
+      "id": "ban",
+      "nombre": "Banderines",
+      "categoria": "Ropa",
+      "descripcion": "Tela sublimada o en DTF, de gran calidad y diseño personalizado.",
+      "minimo": "Mínimo 1 pieza",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/ban.webp",
+      "activo": true
+    },
+    {
+      "id": "ima",
+      "nombre": "Imanes",
+      "categoria": "Souvenirs",
+      "descripcion": "Con los acabados y el suaje personalizado que necesites.",
+      "minimo": "Mínimo 50 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/ima.webp",
+      "activo": true
+    },
+    {
+      "id": "bor",
+      "nombre": "Bordados",
+      "categoria": "Ropa",
+      "descripcion": "En camisas, gorras, chamarras y cualquier souvenir.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/bor.webp",
+      "activo": true
+    },
+    {
+      "id": "sel",
+      "nombre": "Sellos",
+      "categoria": "Publicidad",
+      "descripcion": "De madera o automáticos, personalizados.",
+      "minimo": "Mínimo 1 pieza",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/sel.webp",
+      "activo": true
+    },
+    {
+      "id": "vpi",
+      "nombre": "Vinipiel",
+      "categoria": "Souvenirs",
+      "descripcion": "Ideal para porta menús o agendas, con acabados personalizados.",
+      "minimo": "Mínimo 30 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/vpi.webp",
+      "activo": true
+    },
+    {
+      "id": "mic",
+      "nombre": "Vinil microperforado",
+      "categoria": "Publicidad",
+      "descripcion": "Ideal para cristales o tu auto, con diseños de alta calidad.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/mic.webp",
+      "activo": true
+    },
+    {
+      "id": "vad",
+      "nombre": "Vinil adhesivo",
+      "categoria": "Publicidad",
+      "descripcion": "Para todo lo que necesites, en alta o media resolución.",
+      "minimo": "Se mide por m²",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/vad.webp",
+      "activo": true
+    },
+    {
+      "id": "caj",
+      "nombre": "Cajas",
+      "categoria": "Publicidad",
+      "descripcion": "Con medidas y forma personalizada, de caple o cartón corrugado.",
+      "minimo": "Mínimo 500 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/caj.webp",
+      "activo": true
+    },
+    {
+      "id": "las",
+      "nombre": "Láser",
+      "categoria": "Souvenirs",
+      "descripcion": "Grabado y corte láser para tus souvenirs. Diseñamos tu corte.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/las.webp",
+      "activo": true
+    },
+    {
+      "id": "lum",
+      "nombre": "Luminosos",
+      "categoria": "Publicidad",
+      "descripcion": "Anuncios con iluminación para tu logo o publicitario.",
+      "minimo": "A tu medida",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/lum.webp",
+      "activo": true
+    },
+    {
+      "id": "acr",
+      "nombre": "Acrílico",
+      "categoria": "Publicidad",
+      "descripcion": "Para tus publicitarios o menús, con diferentes acabados.",
+      "minimo": "A tu medida",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/acr.webp",
+      "activo": true
+    }
+  ]
+}
