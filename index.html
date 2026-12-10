@@ -15,9 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Colornauta","slogan":"Tu estilo, impreso","description":"Imprenta y personalización: diseño publicitario, camisas impresas, DTF, corte de vinil, logotipos, acrílico y souvenirs.","telephone":"+52 33 1777 0740","image":"img/og-colornauta.jpg","address":{"@type":"PostalAddress","addressLocality":"Guadalajara","addressRegion":"Jalisco","addressCountry":"MX"},"hasMap":"https://maps.app.goo.gl/QzzYcXcDXMznFPUx8","sameAs":["https://instagram.com/colornauta_impresion"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d8fe0'/%3E%3Ccircle cx='50' cy='48' r='32' fill='%238fe0fb'/%3E%3Ccircle cx='40' cy='48' r='5' fill='%23e91e7b'/%3E%3Cpath d='M52 56q8 8 16 0z' fill='%23e91e7b'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fuentes alojadas en el sitio (variables, subconjunto latino): sin peticiones a Google */
+@font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ===== Tokens: escala de espaciado de 8 px, tipografía y temas ===== */
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--sec:clamp(64px,9vw,104px);--wv:clamp(40px,6vw,84px);--gx:clamp(20px,5vw,40px);--pad:clamp(24px,3vw,32px);
@@ -263,8 +265,24 @@ h2 .gr{background:none;-webkit-background-clip:border-box;background-clip:border
 @media(max-width:980px){.cats{grid-template-columns:repeat(2,1fr)}.faqw{grid-template-columns:1fr;gap:var(--s4)}}
 @media(max-width:780px){.steps{grid-template-columns:1fr}.mas{width:150px;justify-self:center}.hero{gap:var(--s3)}.h1{max-width:none}}
 .lt>.w,#productos>.w,#contacto>.w{content-visibility:visible}
+/* las secciones fuera de pantalla no se pintan hasta acercarse (la sección completa, para no recortar sombras) */
+main>section:not(#inicio){content-visibility:auto;contain-intrinsic-size:auto 1000px}
 @media(max-width:520px){#pr{gap:var(--s2)}.pr{flex:1 1 calc(50% - 8px);max-width:none}.pr p.mu{display:none}.pr h3{font-size:1rem}.pr .tag{font-size:.75rem;padding:2px 10px}.pr .q{min-height:36px;font-size:.85rem}.cats{gap:var(--s2)}.cat p{display:none}.cat h3{font-size:1rem}.cat .go{font-size:.875rem}}
 
+/* contacto y pie */
+.ci{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);align-self:stretch}
+.ci li{display:flex;flex-direction:column;gap:2px}.ci .mu{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.ci a{color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none}.ci a:hover{color:#5bcef2}
+.qr{display:flex;gap:var(--s2);align-items:center}.qr img{border-radius:12px;background:#fff;padding:6px;flex:none}
+@media(pointer:coarse){.qr{display:none}}
+.mp{background:radial-gradient(120% 90% at 30% 20%,#3a2f78,#1a1333 70%)}
+.mf{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.05) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.05) 38px 40px);color:#fff;font:inherit;cursor:pointer;border-radius:18px}
+.mf b{font:600 1.25rem Fredoka,sans-serif}.mf span{color:#cbc5e8;font-size:.9rem}
+.mf:hover svg{transform:translateY(-4px)}.mf svg{transition:transform .2s ease-out}
+.mp iframe{opacity:1}
+.fg{grid-template-columns:1.4fr 1fr 1fr;align-items:start;gap:var(--s4);padding-top:var(--s4)}
+.fn ul{flex-direction:column}.fn h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+@media(max-width:780px){.fg{grid-template-columns:1fr 1fr}.fl{grid-column:1/-1}}
 </style>
 </head>
 <body data-style="glass" data-udg="on" data-lite="off">
@@ -278,13 +296,13 @@ h2 .gr{background:none;-webkit-background-clip:border-box;background-clip:border
 
 
 <div class="cn-banner udg" aria-label="Banner promocional de Colornauta">
-  <img src="img/banner-colornauta.webp" srcset="img/banner-colornauta-828.webp 828w, img/banner-colornauta.webp 2048w" sizes="(max-width:780px) 100vw, 1200px" width="2048" height="768" alt="Banner promocional de Colornauta: impresión y personalización" loading="eager" fetchpriority="high">
+  <img src="img/banner-colornauta.webp" srcset="img/banner-colornauta-828.webp 828w, img/banner-colornauta.webp 2048w" sizes="(max-width:780px) 100vw, 1200px" width="2048" height="768" alt="Banner promocional de Colornauta: impresión y personalización" loading="lazy" decoding="async">
 </div>
 
 <main>
 <section id="inicio" class="band dk" data-sky="16" style="margin-top:calc(var(--s2) * -1)">
   <div class="w hero">
-    <div class="tx rv">
+    <div class="tx">
       <span class="tag">Imprenta y personalización en Guadalajara</span>
       <h1 class="h1">Tu marca, impresa en <span class="hl">lo que imagines</span></h1>
       <p class="lead">Camisas, stickers, tarjetas, lonas, acrílico y souvenirs. Diseñamos e imprimimos con DTF, serigrafía, sublimado, vinil y láser.</p>
@@ -295,7 +313,7 @@ h2 .gr{background:none;-webkit-background-clip:border-box;background-clip:border
         <li><b>Diseño</b> a tu medida</li>
       </ul>
     </div>
-    <svg class="mas rv" viewBox="0 0 260 260" role="img" aria-label="Mascota de Colornauta, un astronauta sonriente">
+    <svg class="mas" viewBox="0 0 260 260" role="img" aria-label="Mascota de Colornauta, un astronauta sonriente">
       <defs><radialGradient id="hb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4cc3fa"/><stop offset="1" stop-color="#1676cc"/></radialGradient><linearGradient id="vz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff1ff"/><stop offset="1" stop-color="#6fcdf5"/></linearGradient></defs>
       <rect x="190" y="96" width="48" height="86" rx="24" fill="#e91e7b"/><circle cx="214" cy="164" r="24" fill="#ef4a3c"/>
       <rect x="22" y="112" width="32" height="62" rx="16" fill="#1676cc"/>
@@ -366,15 +384,29 @@ h2 .gr{background:none;-webkit-background-clip:border-box;background-clip:border
 <section id="contacto" class="band dk last"><div class="w">
   <div class="hd rv"><h2>Visítanos y <span class="gr">contáctanos</span></h2><p class="mu">Estamos en Guadalajara, Jalisco. Escríbenos o pasa a conocernos.</p></div>
   <div class="cg2">
-    <div class="c cc rv"><h3>📱 Contacto</h3><p>WhatsApp: <a class="gr" href="https://wa.me/523317770740" target="_blank" rel="noopener">33-17-77-07-40</a></p><p>Instagram: <a class="gr" href="https://instagram.com/colornauta_impresion" target="_blank" rel="noopener">@colornauta_impresion</a></p><p class="mu">Guadalajara, Jalisco, México</p><div style="display:flex;gap:var(--s2);align-items:center"><img src="img/whatsapp-qr.png" alt="Código QR para escribir por WhatsApp" width="112" height="112" style="border-radius:12px;background:#fff;padding:6px"><span class="mu">Escanea el código y escríbenos por WhatsApp</span></div><a class="btn o" href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener">📍 Abrir en Google Maps</a></div>
-    <div class="c rv mc" style="padding:var(--s2)"><div class="mp sk"><iframe title="Ubicación de Colornauta" loading="lazy" src="https://www.google.com/maps?q=Colornauta+Guadalajara&amp;output=embed" onload="this.style.opacity=1;this.parentNode.classList.remove('sk')"></iframe></div></div>
+    <div class="c cc rv">
+      <h3>Escríbenos</h3>
+      <ul class="ci">
+        <li><span class="mu">WhatsApp</span><a href="https://wa.me/523317770740" target="_blank" rel="noopener">33 1777 0740</a></li>
+        <li><span class="mu">Instagram</span><a href="https://instagram.com/colornauta_impresion" target="_blank" rel="noopener">@colornauta_impresion</a></li>
+        <li><span class="mu">Ubicación</span><span>Guadalajara, Jalisco, México</span></li>
+      </ul>
+      <div class="qr"><img src="img/whatsapp-qr.png" loading="lazy" decoding="async" alt="Código QR para escribir por WhatsApp" width="104" height="104"><span class="mu">¿Estás en la compu? Escanea el código con tu celular y escríbenos.</span></div>
+      <div class="row"><a class="btn" href="https://wa.me/523317770740?text=Hola%20Colornauta%2C%20quiero%20cotizar%20un%20trabajo." target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn o" href="https://maps.app.goo.gl/QzzYcXcDXMznFPUx8" target="_blank" rel="noopener">Cómo llegar</a></div>
+    </div>
+    <div class="c rv mc" style="padding:var(--s2)"><div class="mp" id="mapa">
+      <button type="button" class="mf" id="mapb" aria-label="Cargar el mapa de Google con la ubicación de Colornauta">
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#ff5aa8" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <b>Ver mapa</b><span>Toca para cargar Google Maps</span>
+      </button>
+    </div></div>
   </div>
   <footer>
     <div class="fg">
-      <div class="c"><a class="logo" href="#inicio" aria-label="Colornauta"><b>C</b><b>o</b><b>l</b><b>o</b><b>r</b><span>nauta</span></a><p class="tl" style="font-size:.8rem">TU ESTILO, IMPRESO</p></div>
-      <div class="c"><h3>Navegación</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#cotizar">Cotizar</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div class="c"><h3>Síguenos</h3><ul><li><a href="https://wa.me/523317770740" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/colornauta_impresion" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-      <div class="c ud udg"><img src="img/logo-cucei.png" alt="Logo CUCEI – Universidad de Guadalajara"><div class="ti"><b>Práctica 8 – Uso de IA en desarrollo web</b><span>Materia: IA en Desarrollo Web</span><span>Alumno: Ulises Emmanuel Diaz Gutierrez</span><span>Maestro: Zeus Emanuel Gutiérrez Cobián</span><span>CUCEI – Universidad de Guadalajara</span></div><div id="cal"></div></div>
+      <div class="fl"><a class="logo" href="#inicio" aria-label="Colornauta"><b>C</b><b>o</b><b>l</b><b>o</b><b>r</b><span>nauta</span></a><p class="tl" style="font-size:.8rem">TU ESTILO, IMPRESO</p></div>
+      <nav class="fn" aria-label="Pie de página"><h3>Navegación</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#pasos">Cómo pedir</a></li><li><a href="#cotizar">Cotizar</a></li></ul></nav>
+      <div class="fn"><h3>Síguenos</h3><ul><li><a href="https://wa.me/523317770740" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/colornauta_impresion" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div class="c ud udg"><img src="img/logo-cucei.png" loading="lazy" decoding="async" width="214" height="300" alt="Logo CUCEI – Universidad de Guadalajara"><div class="ti"><b>Práctica 8 – Uso de IA en desarrollo web</b><span>Materia: IA en Desarrollo Web</span><span>Alumno: Ulises Emmanuel Diaz Gutierrez</span><span>Maestro: Zeus Emanuel Gutiérrez Cobián</span><span>CUCEI – Universidad de Guadalajara</span></div><div id="cal"></div></div>
     </div>
     <p class="fb pro">© 2026 Colornauta · Imprenta y personalización en Guadalajara, Jalisco</p>
     <p class="fb udg">© 2026 Colornauta. Sitio académico, no oficial.</p>
@@ -407,9 +439,11 @@ var TH=[["colornauta","#d81b72","Colornauta"],["cosmos","#151030","Cosmos"],["au
 $("#sv").innerHTML=CAT.map(function(x){return '<a class="c cat rv" href="#productos" data-v="'+x[0]+'"><span class="im"><img src="img/productos/'+x[2]+'.webp" alt="" loading="lazy" decoding="async" width="400" height="300"></span><h3>'+x[1]+'</h3><p class="mu">'+x[3]+'</p><span class="go">Ver '+x[4].length+' productos <span aria-hidden="true">→</span></span></a>'}).join("");
 
 var WA="https://wa.me/523317770740";
-(function(){var sel=$("#s"),g1=document.createElement("optgroup"),g2=document.createElement("optgroup");g1.label="Productos";g2.label="Servicios";
+var LATER=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:2000})}:function(f){setTimeout(f,200)};
+/* el selector del formulario se llena cuando el navegador está libre (ordenar con localeCompare cuesta ~150 ms en móviles) */
+LATER(function(){var sel=$("#s"),g1=document.createElement("optgroup"),g2=document.createElement("optgroup");g1.label="Productos";g2.label="Servicios";
 PR.map(function(x){return x[2]}).sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(n){g1.appendChild(new Option(n,n))});
-g2.label="Diseño";SV.forEach(function(x){g2.appendChild(new Option(x[1],x[1]))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)})();
+g2.label="Diseño";SV.forEach(function(x){g2.appendChild(new Option(x[1],x[1]))});g2.appendChild(new Option("Otro / no sé","Otro"));sel.append(g1,g2)});
 $("#rt").innerHTML=TH.map(function(x){return '<button class="sw" title="'+x[2]+'" aria-label="Tema '+x[2]+'" data-v="'+x[0]+'" style="background:'+x[1]+'"></button>'}).join("");
 /* cielo: estrellas idénticas redondeadas + puntos, en cuadrícula con variación para evitar encimados */
 var K=["#fdb813","#f5e942","#fdb813","#f5e942"],D=["#5bcef2","#e91e7b","#b570ab","#6b7bbf","#7fbf4d"];
@@ -434,9 +468,11 @@ $("#pt").onclick=function(){$("#pn").classList.toggle("open")};
 $("#mb").onclick=function(){var o=$("#nv").classList.toggle("open");this.setAttribute("aria-expanded",o)};
 $("#nv").onclick=function(){$("#nv").classList.remove("open")};
 ap();
-/* calendario */
-(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h='<b style="text-transform:capitalize">'+d.toLocaleDateString("es-MX",{month:"long",year:"numeric"})+'</b><div class="cg">'+"DLMMJVS".split("").map(function(x){return"<i>"+x+"</i>"}).join("");
-for(var i=0;i<f;i++)h+="<span></span>";for(i=1;i<=n;i++)h+="<span"+(i==d.getDate()?' class="td"':"")+">"+i+"</span>";$("#cal").innerHTML=h+"</div>"})();
+/* mapa: Google Maps (~1 MB) solo se carga si la persona lo pide */
+$("#mapb").onclick=function(){var f=document.createElement("iframe");f.title="Ubicación de Colornauta";f.src="https://www.google.com/maps?q=Colornauta+Guadalajara&output=embed";f.setAttribute("allowfullscreen","");f.onload=function(){f.style.opacity=1};$("#mapa").replaceChildren(f);f.focus()};
+/* calendario (solo visible con los elementos UDG) */
+LATER(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h='<b style="text-transform:capitalize">'+d.toLocaleDateString("es-MX",{month:"long",year:"numeric"})+'</b><div class="cg">'+"DLMMJVS".split("").map(function(x){return"<i>"+x+"</i>"}).join("");
+for(var i=0;i<f;i++)h+="<span></span>";for(i=1;i<=n;i++)h+="<span"+(i==d.getDate()?' class="td"':"")+">"+i+"</span>";$("#cal").innerHTML=h+"</div>"});
 /* formulario con validación */
 $("#fm").onsubmit=function(ev){ev.preventDefault();var ok=true;
 function v(id,c,msg){var el=$("#"+id),er=el.parentNode.querySelector(".er");er.textContent=c(el.value.trim())?"":msg;if(er.textContent)ok=false}
