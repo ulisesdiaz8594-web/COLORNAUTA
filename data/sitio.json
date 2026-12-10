@@ -8,8 +8,8 @@
     "ciudad": "Guadalajara, Jalisco"
   },
   "pagos": {
-    "comisionTarjeta": 4.18,
-    "explicacion": "Al pagar con tarjeta, el banco nos cobra una comisión. Si pagas en efectivo o por transferencia, te descontamos ese mismo porcentaje.",
+    "descuentoEfectivo": 4.18,
+    "explicacion": "Paga en efectivo, transferencia, depósito o CoDi y obtén un descuento sobre el precio de lista.",
     "metodos": [
       {
         "nombre": "Efectivo",

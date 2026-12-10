@@ -454,7 +454,7 @@ var $=function(s){return document.querySelector(s)},B=document.body,H=document.d
 var SITE=null,SV=[],CAT=[],PR=[],WA="https://wa.me/523317770740";
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function mx(n){var r=Math.round(n*100)/100,e=Math.floor(r),c=Math.round((r-e)*100),s=String(e).replace(/\B(?=(\d{3})+(?!\d))/g,",");return "$"+s+(c?"."+(c<10?"0":"")+c:"")}
-function fee(){return SITE&&+SITE.pagos.comisionTarjeta||0}
+function fee(){return SITE&&+SITE.pagos.descuentoEfectivo||0}
 function cash(n){return n*(1-fee()/100)}
 function pct(){return String(Math.round(fee()*100)/100)+"%"}
 
@@ -587,9 +587,9 @@ reg();ap();
 /* ===== Carga de datos y pintado de catálogo, servicios y pagos ===== */
 function renderServ(){$("#sl").innerHTML=SV.map(function(x){return '<li title="'+esc(x.descripcion)+'"><b>'+esc(x.nombre)+'</b>'+(+x.precioDesde?'<span>desde '+mx(+x.precioDesde)+'</span>':'')+'</li>'}).join("")}
 function renderPagos(){var P=SITE.pagos,M=P.metodos.filter(function(m){return m.activo!==false});
-$("#pgx").textContent=fee()?P.explicacion+" Hoy es de "+pct()+".":P.explicacion;
+$("#pgx").textContent=fee()?P.explicacion+" Descuento: "+pct()+".":P.explicacion;
 $("#pgl").innerHTML=M.map(function(m){return '<li'+(m.descuento&&fee()?' class="dc"':'')+'><b>'+esc(m.nombre)+'</b><span class="mu">'+esc(m.detalle)+'</span>'+(m.descuento&&fee()?'<em>−'+pct()+'</em>':'')+'</li>'}).join("");
-$("#fqp").textContent="Aceptamos "+M.map(function(m){var n=m.nombre;return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(n)?n.charAt(0).toLowerCase()+n.slice(1):n}).join(", ").replace(/, ([^,]*)$/," y $1")+"."+(fee()?" Pagando en efectivo, transferencia o depósito te descontamos el "+pct()+" que cobra el banco por tarjeta.":"")}
+$("#fqp").textContent="Aceptamos "+M.map(function(m){var n=m.nombre;return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]*(\s|$)/.test(n)?n.charAt(0).toLowerCase()+n.slice(1):n}).join(", ").replace(/, ([^,]*)$/," y $1")+"."+(fee()?" Pagando en efectivo, transferencia, depósito o CoDi tienes "+pct()+" de descuento.":"")}
 function useData(sitio,prod){SITE=sitio;var N=sitio.negocio||{};if(N.whatsapp)WA="https://wa.me/"+String(N.whatsapp).replace(/\D/g,"");
 CAT=(sitio.categorias||[]);SV=(sitio.servicios||[]).filter(function(x){return x.activo!==false});PR=(prod.productos||[]).filter(function(x){return x.activo!==false});
 renderCats();renderServ();renderPagos();idle(build);LATER(fillSelect)}
