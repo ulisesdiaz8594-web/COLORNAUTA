@@ -1,6 +1,17 @@
 {
   "productos": [
     {
+      "id": "dtf",
+      "nombre": "Playeras y ropa con DTF",
+      "categoria": "Ropa",
+      "descripcion": "Playeras, sudaderas, gorras y bolsas de cualquier color. En superficies rígidas usamos DTF UV.",
+      "minimo": "Mínimo 12 piezas",
+      "precioDesde": null,
+      "unidad": "",
+      "imagen": "img/productos/dtf.webp",
+      "activo": true
+    },
+    {
       "id": "vin",
       "nombre": "Corte de vinil",
       "categoria": "Ropa",
@@ -9,17 +20,6 @@
       "precioDesde": null,
       "unidad": "",
       "imagen": "img/productos/vin.webp",
-      "activo": true
-    },
-    {
-      "id": "dtf",
-      "nombre": "DTF",
-      "categoria": "Ropa",
-      "descripcion": "Impresión sobre cualquier superficie y camisas de cualquier color, con DTF o DTF UV.",
-      "minimo": "Mínimo 12 piezas",
-      "precioDesde": null,
-      "unidad": "",
-      "imagen": "img/productos/dtf.webp",
       "activo": true
     },
     {
@@ -37,7 +37,7 @@
       "id": "ser",
       "nombre": "Serigrafía",
       "categoria": "Ropa",
-      "descripcion": "En bolsas, suéteres, camisas, vasos, plumas y más.",
+      "descripcion": "En bolsas, playeras, suéteres, camisas, vasos, plumas y más.",
       "minimo": "Mínimo 12 piezas",
       "precioDesde": null,
       "unidad": "",
@@ -190,7 +190,7 @@
     {
       "id": "ban",
       "nombre": "Banderines",
-      "categoria": "Ropa",
+      "categoria": "Publicidad",
       "descripcion": "Tela sublimada o en DTF, de gran calidad y diseño personalizado.",
       "minimo": "Mínimo 1 pieza",
       "precioDesde": null,
@@ -213,7 +213,7 @@
       "id": "bor",
       "nombre": "Bordados",
       "categoria": "Ropa",
-      "descripcion": "En camisas, gorras, chamarras y cualquier souvenir.",
+      "descripcion": "En playeras, camisas, gorras, chamarras y cualquier souvenir.",
       "minimo": "Mínimo 12 piezas",
       "precioDesde": null,
       "unidad": "",

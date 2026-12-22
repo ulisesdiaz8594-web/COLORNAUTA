@@ -70,6 +70,19 @@ collections:
               - { name: instagram, label: "Usuario de Instagram (sin @)", widget: string }
               - { name: mapa, label: "Enlace de Google Maps", widget: string }
               - { name: ciudad, label: Ciudad, widget: string }
+              - { name: direccion, label: "Dirección completa", widget: string, required: false, hint: "Calle, número y colonia. Si la dejas vacía, la página solo muestra la ciudad." }
+              - name: horario
+                label: Horario
+                label_singular: Horario
+                widget: list
+                required: false
+                summary: "{{fields.dias}}: {{fields.abre}} a {{fields.cierra}}"
+                hint: "Un renglón por cada grupo de días con el mismo horario. Los días cerrados no se agregan."
+                fields:
+                  - { name: dias, label: Días, widget: select, multiple: true, options: [Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo] }
+                  - { name: abre, label: "Abre (24 h)", widget: string, hint: "Ej. 09:00", pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Usa el formato 09:00"] }
+                  - { name: cierra, label: "Cierra (24 h)", widget: string, hint: "Ej. 18:00", pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Usa el formato 18:00"] }
+              - { name: dominio, label: "Dominio de la página", widget: string, required: false, hint: "Ej. colornauta.com.mx. Sirve para Google y para la vista previa al compartir el enlace." }
           - name: pagos
             label: Formas de pago
             widget: object
@@ -109,3 +122,20 @@ collections:
               - { name: descripcion, label: Descripción, widget: text, required: false }
               - { name: precioDesde, label: "Precio desde (MXN)", widget: number, value_type: float, min: 0, required: false }
               - { name: activo, label: "Mostrar en la página", widget: boolean, default: true }
+          - name: resenas
+            label: Reseñas de Google
+            widget: object
+            hint: "Copia solo datos y frases reales de tu perfil de Google."
+            fields:
+              - { name: calificacion, label: Calificación, widget: number, value_type: float, min: 1, max: 5, step: 0.1 }
+              - { name: total, label: "Número de reseñas", widget: number, value_type: int, min: 0, hint: "Pon 0 para no mostrar la calificación." }
+              - { name: citas, label: Frases de clientes, label_singular: Frase, widget: list, max: 3, required: false, field: { name: cita, label: Frase, widget: text } }
+          - name: preguntas
+            label: Preguntas frecuentes
+            label_singular: Pregunta
+            widget: list
+            summary: "{{fields.pregunta}}"
+            hint: "Las de formas de pago, ubicación y horario se escriben solas con los datos de arriba."
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string }
+              - { name: respuesta, label: Respuesta, widget: text }

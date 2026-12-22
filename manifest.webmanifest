@@ -1,0 +1,13 @@
+{
+  "name": "Colornauta",
+  "short_name": "Colornauta",
+  "lang": "es-MX",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f7f5ff",
+  "theme_color": "#1e0c5e",
+  "icons": [
+    { "src": "img/icono.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "img/icono-180.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

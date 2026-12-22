@@ -5,7 +5,29 @@
     "whatsappVisible": "33 1777 0740",
     "instagram": "colornauta_impresion",
     "mapa": "https://maps.app.goo.gl/QzzYcXcDXMznFPUx8",
-    "ciudad": "Guadalajara, Jalisco"
+    "ciudad": "Guadalajara, Jalisco",
+    "dominio": "",
+    "direccion": "",
+    "horario": [
+      {
+        "dias": [
+          "Lunes",
+          "Martes",
+          "Miércoles",
+          "Jueves",
+          "Viernes"
+        ],
+        "abre": "09:00",
+        "cierra": "18:00"
+      },
+      {
+        "dias": [
+          "Sábado"
+        ],
+        "abre": "09:00",
+        "cierra": "14:00"
+      }
+    ]
   },
   "pagos": {
     "descuentoEfectivo": 4.18,
@@ -65,7 +87,7 @@
     {
       "id": "Ropa",
       "nombre": "Ropa y textil",
-      "descripcion": "Camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado y vinil textil.",
+      "descripcion": "Playeras, camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado o vinil textil.",
       "imagen": "img/productos/dtf.webp"
     },
     {
@@ -77,7 +99,7 @@
     {
       "id": "Publicidad",
       "nombre": "Publicidad y señalética",
-      "descripcion": "Lonas, vinil, microperforado, caballetes, luminosos, acrílico y cajas.",
+      "descripcion": "Lonas, vinil, microperforado, caballetes, banderines, luminosos, acrílico y cajas.",
       "imagen": "img/productos/lon.webp"
     },
     {
@@ -105,6 +127,33 @@
       "descripcion": "Piezas para redes sociales y medios digitales.",
       "precioDesde": null,
       "activo": true
+    }
+  ],
+  "resenas": {
+    "calificacion": 5,
+    "total": 3,
+    "citas": [
+      "Medidas y especificaciones se siguen al pie de la letra, trabajan muy padre.",
+      "Las impresiones que entregaron fueron muy limpias.",
+      "Buen servicio e impresiones."
+    ]
+  },
+  "preguntas": [
+    {
+      "pregunta": "¿Cuál es el pedido mínimo?",
+      "respuesta": "Depende del producto. Sublimado, sellos, caballetes y banderines van desde 1 pieza; DTF, serigrafía y bordado, desde 12; tarjetas, volantes y hojas membretadas, desde 1000. Cada producto del catálogo muestra su mínimo."
+    },
+    {
+      "pregunta": "¿Cuánto tarda mi pedido?",
+      "respuesta": "Depende del producto y la cantidad. Al cotizar te damos una fecha de entrega exacta. Si es urgente, dínoslo desde el primer mensaje."
+    },
+    {
+      "pregunta": "¿Necesito tener mi diseño listo?",
+      "respuesta": "No. Hacemos logotipos, diseño publicitario y diseño digital. Si ya tienes tu diseño, mándalo por WhatsApp y lo revisamos."
+    },
+    {
+      "pregunta": "¿En qué formato mando mi archivo?",
+      "respuesta": "Lo ideal es PDF, PNG en alta resolución o un archivo vectorial (AI o SVG). Si no estás seguro, mándalo como lo tengas y te decimos si sirve."
     }
   ]
 }
