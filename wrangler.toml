@@ -1,0 +1,8 @@
+# Cloudflare Pages: la página vive en dist/ (la arma build.mjs) y el admin usa functions/ + KV.
+name = "colornauta"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "CN"
+id = "PENDIENTE"

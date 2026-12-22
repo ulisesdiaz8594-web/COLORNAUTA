@@ -1,0 +1,146 @@
+{
+  "modoOscuro": true,
+  "colores": {
+    "papel": "#f7f5ff",
+    "hoja": "#ffffff",
+    "tinta": "#1a1333",
+    "gris": "#5a5480",
+    "linea": "#dcd7f0",
+    "magenta": "#d81b72",
+    "botonTexto": "#ffffff",
+    "textoMagenta": "#c4125f",
+    "verde": "#0a7541",
+    "noche": "#1e0c5e",
+    "noche2": "#2d1a78",
+    "nocheTexto": "#ffffff",
+    "nocheGris": "#d5cff3",
+    "nocheLinea": "#4a3799",
+    "nocheAcento": "#ff8abb",
+    "nocheVerde": "#7ee2a8",
+    "rosa": "#ff7ab5",
+    "amarillo": "#ffe14d",
+    "cian": "#6fd3f5",
+    "whatsapp": "#25d366",
+    "paso1": "#e91e7b",
+    "paso2": "#1d8fe0",
+    "paso3": "#5aa63a",
+    "logo1": "#e91e7b",
+    "logo2": "#f5cf1b",
+    "logo3": "#38b9ea",
+    "logo4": "#6fb33d",
+    "logo5": "#b570ab",
+    "oPapel": "#120a33",
+    "oHoja": "#1f1548",
+    "oTinta": "#ffffff",
+    "oGris": "#cbc5e8",
+    "oLinea": "#3a2d72",
+    "oTextoMagenta": "#ff8abb",
+    "oVerde": "#7ee2a8"
+  },
+  "tipografias": {
+    "titular": {
+      "fuente": "Fredoka",
+      "peso": 700,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "titulos": {
+      "fuente": "Fredoka",
+      "peso": 600,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "subtitulos": {
+      "fuente": "Fredoka",
+      "peso": 600,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "texto": {
+      "fuente": "Nunito",
+      "peso": 400,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "botones": {
+      "fuente": "Fredoka",
+      "peso": 600,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "menu": {
+      "fuente": "Nunito",
+      "peso": 600,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "filtros": {
+      "fuente": "Fredoka",
+      "peso": 500,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "minimos": {
+      "fuente": "Nunito",
+      "peso": 700,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "precios": {
+      "fuente": "Nunito",
+      "peso": 700,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "preguntas": {
+      "fuente": "Fredoka",
+      "peso": 500,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "resenas": {
+      "fuente": "Nunito",
+      "peso": 600,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "numeros": {
+      "fuente": "Fredoka",
+      "peso": 700,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    },
+    "logo": {
+      "fuente": "Fredoka",
+      "peso": 700,
+      "tamano": 100,
+      "espaciado": null,
+      "mayusculas": false,
+      "cursiva": false
+    }
+  }
+}

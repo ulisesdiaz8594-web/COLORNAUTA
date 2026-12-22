@@ -1,4 +1,6 @@
 import { zonas, huella, waBase } from "./render.js";
+import { disenoCSS, fuentesURL } from "./diseno.js";
+import { iniciarCarrito } from "./carrito.js";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -104,20 +106,50 @@ const io = new IntersectionObserver((xs) => {
 });
 $$("#cta, #fm, #contacto").forEach((s) => io.observe(s));
 
-/* ===== Si data/*.json cambió después del último build, la página se pone al día sola ===== */
-async function actualizar() {
-  const [sitio, productos] = await Promise.all(["data/sitio.json", "data/productos.json"].map(async (u) => {
-    const r = await fetch(u, { cache: "no-cache" });
-    if (!r.ok) throw new Error(`${u}: ${r.status}`);
-    return r.json();
-  }));
-  if (huella(sitio, productos) === document.documentElement.dataset.v) return;
+/* ===== Contenido: el admin lo guarda en Cloudflare (/api/contenido); sin servidor, se lee data/*.json ===== */
+async function json(u) {
+  const r = await fetch(u, { cache: "no-cache" });
+  if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) throw new Error(`${u}: ${r.status}`);
+  return r.json();
+}
+async function contenido() {
+  try {
+    const c = await json("/api/contenido");
+    return { sitio: c.sitio, productos: { productos: c.productos }, diseno: c.diseno };
+  } catch {
+    const [sitio, productos, diseno] = await Promise.all(["data/sitio.json", "data/productos.json", "data/diseno.json"].map(json));
+    return { sitio, productos, diseno };
+  }
+}
+
+/** Vuelve a pintar zonas y diseño si los datos no son los que ya trae el HTML. */
+function aplicar({ sitio, productos, diseno }, forzar) {
+  if (!forzar && huella(sitio, productos, diseno) === document.documentElement.dataset.v) return;
+  document.documentElement.dataset.v = huella(sitio, productos, diseno);
   const z = zonas(sitio, productos);
-  $$("[data-r]").forEach((el) => { el.innerHTML = z[el.dataset.r]; });
+  $$("[data-r]").forEach((el) => { if (z[el.dataset.r] != null) el.innerHTML = z[el.dataset.r]; });
+  $("#cnd").textContent = disenoCSS(diseno || {});
+  const url = fuentesURL(diseno || {});
+  const antes = $("#cnd").previousElementSibling;
+  let link = $("link[data-fuentes]") || (antes?.matches("link[rel=stylesheet]") ? antes : null);
+  if (url) {
+    if (!link) { link = document.createElement("link"); link.rel = "stylesheet"; $("#cnd").before(link); }
+    link.dataset.fuentes = "";
+    if (link.href !== url) link.href = url;
+  } else link?.remove();
   const wa = waBase(sitio);
   form.dataset.wa = wa;
   $$("a[data-wa]").forEach((a) => { a.href = a.href.replace(/^https:\/\/wa\.me\/\d+/, wa); });
   $$("a[data-mapa]").forEach((a) => { a.href = sitio.negocio.mapa; });
   filtrar();
+  iniciarCarrito();
 }
-(window.requestIdleCallback || setTimeout)(() => actualizar().catch(console.warn));
+
+iniciarCarrito();
+if (new URLSearchParams(location.search).has("vista-previa")) {
+  // El admin manda lo que se está editando, sin guardar, para verlo en vivo.
+  addEventListener("message", (e) => {
+    if (e.origin === location.origin && e.data?.tipo === "cn-vista") aplicar(e.data, true);
+  });
+  parent.postMessage({ tipo: "cn-lista" }, location.origin);
+} else (window.requestIdleCallback || setTimeout)(() => contenido().then((c) => aplicar(c)).catch(console.warn));

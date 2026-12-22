@@ -31,6 +31,7 @@
   },
   "pagos": {
     "descuentoEfectivo": 4.18,
+    "iva": 16,
     "explicacion": "Paga en efectivo, transferencia, depósito o CoDi y obtén un descuento sobre el precio de lista.",
     "metodos": [
       {
@@ -88,25 +89,29 @@
       "id": "Ropa",
       "nombre": "Ropa y textil",
       "descripcion": "Playeras, camisas, sudaderas, gorras y bolsas con DTF, serigrafía, bordado o vinil textil.",
-      "imagen": "img/productos/dtf.webp"
+      "imagen": "img/productos/dtf.webp",
+      "color": "#ff7ab5"
     },
     {
       "id": "Papelería",
       "nombre": "Papelería",
       "descripcion": "Tarjetas, invitaciones, menús, libretas, sobres, hojas membretadas y volantes.",
-      "imagen": "img/productos/tar.webp"
+      "imagen": "img/productos/tar.webp",
+      "color": "#ffe14d"
     },
     {
       "id": "Publicidad",
       "nombre": "Publicidad y señalética",
       "descripcion": "Lonas, vinil, microperforado, caballetes, banderines, luminosos, acrílico y cajas.",
-      "imagen": "img/productos/lon.webp"
+      "imagen": "img/productos/lon.webp",
+      "color": "#6fd3f5"
     },
     {
       "id": "Souvenirs",
       "nombre": "Souvenirs y regalos",
       "descripcion": "Tazas y regalos sublimados, grabado láser, stickers, imanes y vinipiel.",
-      "imagen": "img/productos/sub.webp"
+      "imagen": "img/productos/sub.webp",
+      "color": "#a5d977"
     }
   ],
   "servicios": [
@@ -155,5 +160,16 @@
       "pregunta": "¿En qué formato mando mi archivo?",
       "respuesta": "Lo ideal es PDF, PNG en alta resolución o un archivo vectorial (AI o SVG). Si no estás seguro, mándalo como lo tengas y te decimos si sirve."
     }
-  ]
+  ],
+  "pedidos": {
+    "activo": true,
+    "saludo": "¡Hola, Colornauta! Quiero hacer este pedido:",
+    "diasAnticipacion": 2,
+    "ofrecerEnvio": false,
+    "textoEntrega": "Recoge tu pedido en nuestro local en Guadalajara.",
+    "pedirFactura": true
+  },
+  "analitica": {
+    "cloudflare": ""
+  }
 }
